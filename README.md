@@ -10,6 +10,8 @@ The app is built on Sensor Lab Studio by Dr. Amir Roushdy (ARAtronics Research C
 
 **Online:** https://team23-pv-soiling.streamlit.app  (Team 23 page: https://team23-pv-soiling.streamlit.app/soiling_bench)
 
+**Source:** https://github.com/omarmagdi2016/PV-soiling-sensor
+
 **Locally** (Python 3.10 or newer):
 
 ```bash
