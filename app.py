@@ -1,42 +1,28 @@
-"""Sensor Characterization & Machine-Learning Studio  -  entry point.
+"""Soiling Sensor Lab - Team 23, ELCT903 (GUC).
 
-Run with:   streamlit run app.py
+Simulation app for a low-cost, three-wavelength optical PV soiling sensor. Run:  streamlit run app.py
 """
 import streamlit as st
 
-from core import branding, help_ui, viz
+st.set_page_config(page_title="Soiling Sensor Lab", page_icon="☀️", layout="wide")
 
-st.set_page_config(page_title="Sensor Lab Studio", page_icon=str(branding.ASSETS / "logo_placeholder.png"),
-                   layout="wide", initial_sidebar_state="expanded")
+from sslab import ui  # noqa: E402
 
-try:
-    st.logo(str(branding.find_logo()), size="large")
-except Exception:                                    # unsupported logo format -> fall back to placeholder
-    st.logo(str(branding.ASSETS / "logo_placeholder.png"), size="large")
-
-try:
-    NATIVE = st.context.theme.type or "light"         # the theme Streamlit itself is showing (system setting / menu)
-except Exception:                                      # noqa: BLE001
-    NATIVE = "light"
-
-# Appearance button (sidebar): Auto = follow the computer, or force Light / Dark.
-_choice = st.sidebar.segmented_control("Appearance", ["Auto", "Light", "Dark"], default="Auto", key="appearance",
-                                       help="Auto follows your computer's light/dark setting. Choose Light or Dark to override it.")
-WANT = NATIVE if _choice in (None, "Auto") else _choice.lower()
-viz.set_theme(NATIVE)                                  # charts are drawn for the native theme ...
-st.markdown(branding.css(NATIVE) + (branding.INVERT_CSS if WANT != NATIVE else ""),   # ... and flipped if you chose the other one
-            unsafe_allow_html=True)
+st.session_state["P"] = ui.sidebar()
 
 pages = [
-    st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
-    st.Page("views/sensor_lab.py", title="Sensor Lab", icon=":material/sensors:"),
-    st.Page("views/soiling_bench.py", title="Soiling Sensor (Team 23)", icon=":material/solar_power:"),
-    st.Page("views/ml_studio.py", title="ML Studio", icon=":material/psychology:"),
-    st.Page("views/theory.py", title="Theory", icon=":material/menu_book:"),
-    st.Page("views/glossary.py", title="Glossary", icon=":material/help:"),
+    st.Page("pages/overview.py", title="Overview", icon=":material/home:", default=True),
+    st.Page("pages/design.py", title="Design & performance", icon=":material/tune:"),
+    st.Page("pages/calibration.py", title="Virtual calibration", icon=":material/straighten:"),
+    st.Page("pages/sweeps.py", title="Parameter sweeps", icon=":material/stacked_line_chart:"),
+    st.Page("pages/dust.py", title="1 LED vs 3 LEDs", icon=":material/grain:"),
+    st.Page("pages/temperature.py", title="Temperature", icon=":material/thermostat:"),
+    st.Page("pages/circuit.py", title="Cell circuit (LTspice)", icon=":material/electrical_services:"),
+    st.Page("pages/bench_test.py", title="Virtual M4 dust test", icon=":material/science:"),
+    st.Page("pages/economics.py", title="Cleaning decision", icon=":material/payments:"),
+    st.Page("pages/theory.py", title="Model & equations", icon=":material/menu_book:"),
 ]
-APP_VERSION = "2026-09-21 + Team 23 soiling sensor (2026-11)"
-nav = st.navigation(pages)
-help_ui.sidebar_toggle()
-st.sidebar.caption(f"Version {APP_VERSION} · showing {WANT}")
-nav.run()
+st.navigation(pages).run()
+with st.sidebar:
+    st.caption("Soiling Sensor Lab · Team 23, ELCT903, GUC · "
+               "[source](https://github.com/omarmagdi2016/PV-soiling-sensor)")

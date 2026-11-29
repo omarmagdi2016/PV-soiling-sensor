@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 from pvlib import spectrum
 
-OUT = Path(__file__).resolve().parents[1] / "data"
+OUT = Path(__file__).resolve().parents[1] / "sslab" / "data"
 OUT.mkdir(exist_ok=True)
 WL = np.arange(350.0, 1151.0, 5.0)
 
