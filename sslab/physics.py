@@ -223,7 +223,14 @@ def _irradiance_maps_cached(key):
             ux = np.arange(-b.box_x_mm / 2, b.box_x_mm / 2, g) + g / 2
             uy = np.arange(-b.box_y_mm / 2 + 20, b.box_y_mm / 2 + 20, g) + g / 2
             U, V = np.meshgrid(ux, uy)
-            Ed = _direct_irradiance(U, V, x0, y0, b.lid_height_mm - hd, m) * b.diffuser_T
+            # flux landing on each 2 mm sheet cell: average of a 10 x 10 sub-grid, so a small LED-sheet gap
+            # (narrow spot on the sheet) is integrated correctly instead of being point-sampled
+            sub = (np.arange(10) + 0.5) / 10 * g - g / 2
+            Ed = np.zeros_like(U)
+            for sx in sub:
+                for sy in sub:
+                    Ed += _direct_irradiance(U + sx, V + sy, x0, y0, b.lid_height_mm - hd, m)
+            Ed *= b.diffuser_T / sub.size ** 2
             M = (Ed * g * g).ravel()
 
             def from_sheet(X, Y):
