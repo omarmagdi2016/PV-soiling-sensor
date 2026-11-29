@@ -44,6 +44,7 @@ On Windows, `run_windows.bat` does both steps.
 - `firmware/` – ESP32 Arduino sketches for the prototype (M4)
 - `tools/` – script that rebuilds the spectra files
 - `tests/` – smoke test of all pages (`python -m pytest tests`)
+- `docs/` – Milestone 3 report (PDF) and its screenshots in full resolution
 
 ## Data sources
 
