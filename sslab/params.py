@@ -80,8 +80,9 @@ PARAMS = [
     Par("fsr", "ADS1115 input range", "", "±0.256 V", choices=FSR, group="Readout",
         help="Full-scale range. ±0.256 V gives 7.8 µV per code."),
     Par("dr", "ADS1115 data rate", "SPS", 860, choices=tuple(sp.ADS_DR), group="Readout",
-        help="Samples per second. Below about 128 SPS the converter's noise is smaller than one code, so "
-             "averaging stops helping."),
+        help="Samples per second. At 860 SPS the converter's own noise (about 0.7 code rms on ±0.256 V) "
+             "dithers the quantisation, so averaging N samples keeps improving the reading. Below about "
+             "128 SPS that noise is too small and averaging stops helping."),
     Par("n_samples", "Samples per reading", "", 64, 4, 1024, log=True, integer=True, group="Readout",
         help="Dark and lit samples averaged per LED reading."),
     Par("baseline", "Clean-baseline cycles", "", 4, 1, 16, integer=True, group="Readout",

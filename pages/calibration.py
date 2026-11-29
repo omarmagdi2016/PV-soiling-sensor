@@ -37,6 +37,9 @@ ui.cards([
     ("Nonlinearity", f"{a['nonlinearity_pct_fs']:.2f}", "% FS", ""),
     ("Repeatability (2σ)", f"{a['repeatability_pct_fs']:.2f}", "% FS", ""),
 ])
+st.caption("LOD and LOQ here use the scatter of the clean (0 %) readings in this run, including the "
+           "temperature jitter, so they differ slightly from the detection limit on the Design page, which uses "
+           "the model's noise figure at 25 °C.")
 st.markdown(f"**Calibration equation:** `{calib.equation(a['coef'], 'y', 'L')}`  (y in {unit}, L = true loss in %)")
 
 fig = make_subplots(rows=1, cols=2, column_widths=[0.62, 0.38],
