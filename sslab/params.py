@@ -54,9 +54,9 @@ PARAMS = [
     # geometry
     Par("lid_h", "LED height above the cells", "mm", 30.0, 10.0, 30.0, group="Box geometry",
         help="LED tips to the cell surface. The 32 mm box limits it to about 30 mm."),
-    Par("led_y", "LED row position", "mm", 26.0, 0.0, 52.0, group="Box geometry",
+    Par("led_y", "LED row position", "mm", 35.0, 0.0, 52.0, group="Box geometry",
         help="Distance from the test-cell centre towards the monitor cell. 0 = over the test cell, "
-             "26 = over its inner edge, 52 = over the monitor."),
+             "27.5 = over its inner edge, 35 = just past the near edge of the monitor, 52 = over the monitor centre."),
     Par("led_row", "LED row runs", "", "along the box (towards the monitor)", choices=tuple(ORIENT),
         group="Box geometry", help="Line of the three LEDs, 7 mm apart along the box or 10 mm apart across it."),
     Par("diffuser", "Paper diffuser under the LEDs", "", "yes", choices=("yes", "no"), group="Box geometry",

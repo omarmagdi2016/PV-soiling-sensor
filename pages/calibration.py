@@ -37,6 +37,10 @@ ui.cards([
     ("Nonlinearity", f"{a['nonlinearity_pct_fs']:.2f}", "% FS", ""),
     ("Repeatability (2σ)", f"{a['repeatability_pct_fs']:.2f}", "% FS", ""),
 ])
+if not np.isfinite(a["sensitivity"]):
+    st.error("This design gives no usable signal (the monitor cell receives almost no LED light), so no calibration "
+             "can be fitted. Load another design.")
+    st.stop()
 st.caption("LOD and LOQ here use the scatter of the clean (0 %) readings in this run, including the "
            "temperature jitter, so they differ slightly from the detection limit on the Design page, which uses "
            "the model's noise figure at 25 °C.")
